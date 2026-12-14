@@ -407,19 +407,29 @@ class ApplyLutActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestWritePermission(uris: List<Uri>) {
-        val mediaStoreUris = uris.filter(::isMediaStoreUri).distinct()
-        if (mediaStoreUris.isEmpty()) {
-            isApplying = false
-            Toast.makeText(this, R.string.apply_lut_failed, Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-        val request = MediaStore.createWriteRequest(contentResolver, mediaStoreUris)
-        writePermissionLauncher.launch(
-            IntentSenderRequest.Builder(request.intentSender).build()
-        )
+    
+private fun requestWritePermission(uris: List<Uri>) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+        isApplying = false
+        Toast.makeText(this, R.string.apply_lut_failed, Toast.LENGTH_SHORT).show()
+        finish()
+        return
     }
+
+    val mediaStoreUris = uris.filter(::isMediaStoreUri).distinct()
+    if (mediaStoreUris.isEmpty()) {
+        isApplying = false
+        Toast.makeText(this, R.string.apply_lut_failed, Toast.LENGTH_SHORT).show()
+        finish()
+        return
+    }
+
+    val request = MediaStore.createWriteRequest(contentResolver, mediaStoreUris)
+    writePermissionLauncher.launch(
+        IntentSenderRequest.Builder(request.intentSender).build()
+    )
+}
+
 
     private fun queryDisplayName(uri: Uri): String {
         return runCatching {

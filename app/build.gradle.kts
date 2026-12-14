@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.hinnka.mycamera"
-        minSdk = 30
+        minSdk = 29
         targetSdk = 36
         versionCode = 178
         versionName = "1.29.3.2"

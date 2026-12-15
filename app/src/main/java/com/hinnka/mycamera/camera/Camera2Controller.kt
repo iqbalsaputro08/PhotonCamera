@@ -4880,7 +4880,7 @@ class Camera2Controller(private val context: Context) {
         return request.takeIf {
             request.builder === previewRequestBuilder &&
                 request.scalerCrop == request.builder.get(CaptureRequest.SCALER_CROP_REGION) &&
-                request.zoomRatio == request.builder.get(CaptureRequest.CONTROL_ZOOM_RATIO)
+                request.zoomRatio == null
         }
     }
 
@@ -7784,7 +7784,7 @@ class Camera2Controller(private val context: Context) {
             "Focus terminal: afState=$afState " +
                 "source=${_state.value.focusPointSource} " +
                 "afRegions=${result.get(CaptureResult.CONTROL_AF_REGIONS)?.contentToString()} " +
-                "zoom=${result.get(CaptureResult.CONTROL_ZOOM_RATIO)} " +
+                "zoom=unavailable " +
                 "crop=${result.get(CaptureResult.SCALER_CROP_REGION)} " +
                 "lensDistance=${result.get(CaptureResult.LENS_FOCUS_DISTANCE)}"
         )
@@ -8060,7 +8060,7 @@ class Camera2Controller(private val context: Context) {
         previewEyeMeteringRequest = PreviewEyeMeteringRequest(
             builder = builder,
             scalerCrop = builder.get(CaptureRequest.SCALER_CROP_REGION)?.let(::Rect),
-            zoomRatio = builder.get(CaptureRequest.CONTROL_ZOOM_RATIO),
+            zoomRatio = null,
             viewPoint = point,
             viewAspectRatio = aspect,
             mapping = mapping,
@@ -8972,8 +8972,8 @@ class Camera2Controller(private val context: Context) {
             candidate.get(CaptureResult.SENSOR_SENSITIVITY) == reference.get(CaptureResult.SENSOR_SENSITIVITY) &&
             candidate.get(CaptureResult.LENS_APERTURE) == reference.get(CaptureResult.LENS_APERTURE) &&
             candidate.get(CaptureResult.LENS_FOCUS_DISTANCE) == reference.get(CaptureResult.LENS_FOCUS_DISTANCE) &&
-            candidate.get(CaptureResult.SCALER_CROP_REGION) == reference.get(CaptureResult.SCALER_CROP_REGION) &&
-            candidate.get(CaptureResult.CONTROL_ZOOM_RATIO) == reference.get(CaptureResult.CONTROL_ZOOM_RATIO)
+            candidate.get(CaptureResult.SCALER_CROP_REGION) == reference.get(CaptureResult.SCALER_CROP_REGION)
+            
     }
 
     private fun isRawZslFrameFresh(frame: RawZslFrameCache.Frame, shutterElapsedNs: Long): Boolean {

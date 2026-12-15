@@ -5193,7 +5193,7 @@ class Camera2Controller(private val context: Context) {
                 "RAW_CROP_TRACE stage=CAMERA2_REQUEST isRaw=$isRawCapture " +
                     "selectedCamera=${currentState.currentCameraId} openCamera=${getActiveOpenCameraId()} " +
                     "physicalOutput=$activeOutputPhysicalCameraId stateZoom=${currentState.zoomRatio} " +
-                    "requestZoom=${builder.get(CaptureRequest.CONTROL_ZOOM_RATIO)} " +
+                    "requestZoom=unavailable " +
                     "requestScalerCrop=${builder.get(CaptureRequest.SCALER_CROP_REGION)} " +
                     "requestDistortion=${builder.get(CaptureRequest.DISTORTION_CORRECTION_MODE)}"
             )
@@ -7992,7 +7992,7 @@ class Camera2Controller(private val context: Context) {
                     "Focus mapping: ui=($normalizedX,$normalizedY) " +
                         "source=$source preserveMetering=$preserveMeteringPoint " +
                         "coordinateCamera=${activeOutputPhysicalCameraId ?: openCameraId} " +
-                        "requestZoom=${builder.get(CaptureRequest.CONTROL_ZOOM_RATIO)} " +
+                        "requestZoom=unavailable " +
                         "requestCrop=${builder.get(CaptureRequest.SCALER_CROP_REGION)} " +
                         "visible=${mapping.visibleRegion} center=(${mapping.centerX},${mapping.centerY}) " +
                         "af=$afRect metering=${_state.value.effectiveMeteringMode}"

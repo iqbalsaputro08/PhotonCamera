@@ -5,12 +5,29 @@ import android.hardware.camera2.CaptureResult
 import android.os.SystemClock
 import com.hinnka.mycamera.utils.PLog
 import java.nio.BufferUnderflowException
+import android.os.Build
+import android.util.Range
 import java.util.WeakHashMap
 
 private val metadataCameraIds = WeakHashMap<CameraCharacteristics, String>()
 
 internal fun CameraCharacteristics.associateMetadataCameraId(cameraId: String) {
     synchronized(metadataCameraIds) { metadataCameraIds[this] = cameraId }
+}
+/** Read the Android 11 Camera2 zoom range without linking its API-30 field on Android 10. */
+internal fun CameraCharacteristics.readCamera2ZoomRatioRangeOrNull(): Range<Float>? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+    return try {
+        @Suppress("UNCHECKED_CAST")
+        val key = CameraCharacteristics::class.java
+            .getField("CONTROL_ZOOM_RATIO_RANGE")
+            .get(null) as? CameraCharacteristics.Key<Range<Float>>
+        key?.let { readMetadataOrNull(it) }
+    } catch (_: ReflectiveOperationException) {
+        null
+    } catch (_: LinkageError) {
+        null
+    }
 }
 
 internal fun CameraCharacteristics.associatedMetadataCameraId(): String? =

@@ -6053,7 +6053,7 @@ class Camera2Controller(private val context: Context) {
         try {
             val characteristics = resolveZoomRequestCharacteristics(openCameraId)
             val camera = state.getCurrentCameraInfo()
-            val zoomRatioRange = characteristics.readMetadataOrNull(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)
+            val zoomRatioRange = characteristics.readCamera2ZoomRatioRangeOrNull()
             val activeRect = characteristics.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE)
 
             applyZoomRequestSettings(
@@ -7357,7 +7357,7 @@ class Camera2Controller(private val context: Context) {
         val openCameraId = getActiveOpenCameraId().takeIf { it.isNotEmpty() } ?: return null
         val characteristics = resolveZoomRequestCharacteristics(openCameraId)
         val activeRect = characteristics.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE) ?: return null
-        val zoomRatioRange = characteristics.readMetadataOrNull(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)
+        val zoomRatioRange = characteristics.readCamera2ZoomRatioRangeOrNull()
         val zoomMode = if (shouldUseControlZoomRatio(zoomRatioRange)) {
             PreviewMeteringZoomMode.POST_ZOOM_ACTIVE_ARRAY
         } else {
@@ -7500,7 +7500,7 @@ class Camera2Controller(private val context: Context) {
 
         try {
             val characteristics = resolveZoomRequestCharacteristics(openCameraId)
-            val zoomRatioRange = characteristics.readMetadataOrNull(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE)
+            val zoomRatioRange = characteristics.readCamera2ZoomRatioRangeOrNull()
             val clampedRatio = clampZoomRatio(requestedRatio, camera, characteristics, zoomRatioRange)
 
             _state.value = _state.value.copy(zoomRatio = clampedRatio)
